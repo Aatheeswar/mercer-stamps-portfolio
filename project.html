@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The EEG beanie · Aatheeswar Subramanian</title>
+<meta name="description" content="A wearable EEG beanie that detects seizures at home, with an interactive simulation of the detection trade-off.">
+<meta name="theme-color" content="#f6f1e8">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=16">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="index.html"><i aria-hidden="true"></i>Aatheeswar Subramanian</a>
+    <nav class="links" id="menu" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="project.html" aria-current="page">Project</a>
+      <a href="academics.html">Academics</a>
+      <a href="activities.html">Activities</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn" href="mailto:aatheeswar.s@gmail.com">Email me</a>
+      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="phero night">
+  <div class="wrap">
+    <div class="phero-grid" data-about>
+      <div>
+        <p class="eyebrow">Independent project · grade 12</p>
+        <h1>A wearable EEG beanie for children with epilepsy</h1>
+        <p class="lede">A child with epilepsy is usually monitored in a hospital. My beanie carries eight EEG electrodes and runs a seizure-detection model on a Raspberry Pi, so the monitoring can happen at home.</p>
+      </div>
+      <figure class="photo square" hidden><img data-src="images/beanie-back.jpg" alt="The EEG cap seen from behind while it is worn, with the ribbon cable running over the top"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="how" style="padding-top:0">
+  <div class="wrap">
+    <ol class="flow reveal">
+      <li><span class="n">01</span><h3>Beanie</h3><p>Eight electrodes, laid out to match the hospital montage.</p></li>
+      <li><span class="n">02</span><h3>Raspberry Pi</h3><p>Reads the signal and runs the model on the device.</p></li>
+      <li><span class="n">03</span><h3>Model</h3><p>Trained on CHB-MIT, pediatric recordings from Boston Children's Hospital.</p></li>
+      <li><span class="n">04</span><h3>Alarm</h3><p>Tells a parent when a seizure starts.</p></li>
+    </ol>
+
+    <div class="photos" data-photos>
+      <figure class="photo" hidden><img data-src="images/beanie.jpg" alt="The EEG beanie"></figure>
+      <figure class="photo" hidden><img data-src="images/hardware.jpg" alt="The EEG cap with its electrode leads and the signal board on my desk"></figure>
+      <figure class="photo" hidden><img data-src="images/wearing.jpg" alt="Aatheeswar wearing the EEG cap and holding the signal board, with recordings on the screen"></figure>
+    </div>
+
+    <div class="split" style="margin-top:24px">
+      <div class="panel reveal">
+        <div class="nums">
+          <p class="big"><span data-count="90" data-suffix="%">90%</span><small>Detection accuracy</small></p>
+          <p class="big"><span data-count="0.77">0.77</span><small>False alarms per hour</small></p>
+        </div>
+        <h3>Where it stands</h3>
+        <p>The model works on recorded data. The hardware is harder: I'm still solving electrode contact, signal noise and motion. I'm entering the project in a science competition.</p>
+      </div>
+      <div class="panel reveal d1">
+        <h3>The mistake that changed how I test</h3>
+        <p>For months I reported one accuracy number. Then I checked when each detection happened. Nearly half of the correct ones came after the seizure had already begun, which is too late to help a parent.</p>
+        <p>I rebuilt my evaluation around three measures:</p>
+        <ul class="measures">
+          <li>Sensitivity: how many seizures the model catches</li>
+          <li>False alarms per hour: how often it wakes a family for nothing</li>
+          <li>Detection delay: how long after onset the alarm fires</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="demo" style="border-top:1px solid var(--night-line)">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Interactive simulation</p>
+      <h2>Try the trade-off I test for</h2>
+      <p class="lede">Lower the threshold and the alarm fires sooner, but bumping the beanie sets it off. Raise it and the false alarms stop, but the alarm comes later, or not at all.</p>
+    </div>
+
+    <div class="demo reveal" id="eeg-demo">
+      <div class="demo-top"><b>Simulated EEG · 8 channels</b><span class="live"><i class="dot"></i><span data-status>Paused</span></span></div>
+      <canvas aria-label="Scrolling simulated EEG traces with seizure and alarm markers" role="img"></canvas>
+      <div class="demo-ctl">
+        <button class="cbtn primary" type="button" data-act="play">Play</button>
+        <button class="cbtn" type="button" data-act="seizure">Start a seizure</button>
+        <button class="cbtn" type="button" data-act="bump">Bump the beanie</button>
+        <div class="slider">
+          <label for="thr"><span>Alarm threshold</span><span data-thr>Balanced</span></label>
+          <input id="thr" type="range" min="0.6" max="2.1" step="0.05" value="1.15">
+        </div>
+      </div>
+      <dl class="demo-stats">
+        <div><dt data-stat="caught">0 / 0</dt><dd>Seizures caught</dd></div>
+        <div><dt data-stat="missed">0</dt><dd>Seizures missed</dd></div>
+        <div><dt data-stat="false">0</dt><dd>False alarms</dd></div>
+        <div><dt data-stat="delay">-</dt><dd>Average detection delay</dd></div>
+      </dl>
+    </div>
+    <p class="demo-note reveal">This is a simulation. The signal is generated in your browser and the detector is a simple energy threshold, not my trained model and not patient data. It shows why one accuracy number was not enough.</p>
+  </div>
+</section>
+
+<section class="night" id="more" style="border-top:1px solid var(--night-line)">
+  <div class="wrap">
+    <div class="more-head reveal" style="margin-bottom:36px">
+      <p class="eyebrow">Other things I have built</p>
+      <h3 class="sub">Two smaller projects</h3>
+      <p>The beanie is my main project. These two came from the same habit: when I see a problem I can reach with code, I try to build something for it.</p>
+    </div>
+    <div class="also">
+      <article class="panel reveal">
+        <p class="when">Grade 12 · Personal project</p>
+        <h3>Calorie tracker app</h3>
+        <p>Counting calories by hand means looking up every food and typing it in. My app lets you take a photo of a meal instead, and an AI model estimates the calories from the image.</p>
+        <p class="link">How it connects: like the beanie, it puts a trained model to work on an everyday health problem.</p>
+      </article>
+      <article class="panel reveal d1">
+        <p class="when">2024 to now · HOSA at Lambert High School</p>
+        <h3>LifeMatch website</h3>
+        <p>LifeMatch is a HOSA subcommittee that helps pre-med students find real medical exposure, such as volunteer opportunities. Our team researched the opportunities and designed the site and its logo. I built three of its pages, including the contact and help page, and I fix its technical issues.</p>
+        <p class="link">How it connects: it is the same access problem, for students who want to reach medicine.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="next">
+  <a href="academics.html">
+    <div class="wrap">
+      <div><small>Next page</small><strong>Coursework and clinical training</strong></div>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </div>
+  </a>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Aatheeswar Arpudhan Subramanian · Lambert High School, class of 2027</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="project.html">Project</a>
+      <a href="academics.html">Academics</a>
+      <a href="activities.html">Activities</a>
+      <a href="about.html">About</a>
+      <a href="mailto:aatheeswar.s@gmail.com">aatheeswar.s@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/site.js?v=16" defer></script>
+<script src="assets/demo.js?v=16" defer></script>
+</body>
+</html>
